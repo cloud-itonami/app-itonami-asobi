@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-asobi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAsobi",
+  "ontologySha256": "47bb6ffe7b78eafc9999f0bcca4ccd9d38a69f6190d9296d96bb10cbc2f7e5e4",
+  "ontologyMetadataSha256": "3d9f17c76be8d79cb838867ae394a93d1b6acfd2f5886edd2b93e8cac78d1ecd",
+  "sdkTreeSha256": "0f2a6b99bdfefe40ebf701742fbd041960870fcb99599a16ec4c1130946a1132",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "528e4555f954ff45a351a3b75e12d48aba5b4e6fe0aff3d1592aedc91a6b8c80"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "035818215fd03db514e9d25981e95e8495cd001d3a9401f3875b52c803e2b8c1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "957cc26f6ab1d1108a056a98c8835cbdcf441f620b95b400204e259d863d08df"
+    },
+    {
+      "path": "sdk/ontology/actions/emitBoundedObservation.ts",
+      "sha256": "9a469ec23addc7e88beeb80a4d8cffc9becde6461c6c0f7fd44365a05c934c58"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestSourceRecord.ts",
+      "sha256": "39e8dec43168189a896f2297c78f529e153595d9a4549bdfbddb448ff01674fc"
+    },
+    {
+      "path": "sdk/ontology/actions/openParticipationAccess.ts",
+      "sha256": "5022b74ae4c6ee95b8b362568b419c9bcad15af5a67da715e686d143d24faed1"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveEnclosurePressure.ts",
+      "sha256": "dd1bfcef5429a6d7917c1830811cf33b789e66bd58688c9e13788fe43991362d"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeTamakiAuthority.ts",
+      "sha256": "6b0d42b38eb04386b847c840a7dde9cb4a82c665ec37f268786f7b68f208f9ed"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "531314f7d4be50b6e245ce960bc2abf7ae530da61aa2272ad7173ecbda077d18"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8573d3001232d4f473a8e342c0099e96d91abe52ee1d113630a35f653ac7a28a"
+    },
+    {
+      "path": "sdk/ontology/objects/AsobiExpression.ts",
+      "sha256": "c1a129f342f616a359d081d2cdf95fdd8bde2da1917ab0335228068eb6718a33"
+    },
+    {
+      "path": "sdk/ontology/objects/BoundedObservation.ts",
+      "sha256": "9929ed5ce7aa8ac12102f73a367dc4be527c0e1f4c199cee628ad81180691305"
+    },
+    {
+      "path": "sdk/ontology/objects/EnclosurePressure.ts",
+      "sha256": "7e0fc4d313ad51e879c567cb4bf9b3bf5f2a8e6665e5f509927c0786cef19fc1"
+    },
+    {
+      "path": "sdk/ontology/objects/ParticipationAccess.ts",
+      "sha256": "8e7437753c88ac2850160a2d1b371dd87e408f599a3c12978a460abbf4e7611a"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceRecord.ts",
+      "sha256": "72ff91ad6083efed1f77f80c4f4d1558f786645818032b3f4ebec685353582f0"
+    },
+    {
+      "path": "sdk/ontology/objects/TamakiAuthority.ts",
+      "sha256": "c20bd8ddf89dc799c00ffaedfc938dcec9f19799b60cd1efa7fc2c569b95d122"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
