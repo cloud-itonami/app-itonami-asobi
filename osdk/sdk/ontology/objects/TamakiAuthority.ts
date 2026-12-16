@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BoundedObservation } from './BoundedObservation.js';
+import type { AsobiExpression } from './AsobiExpression.js';
+import type { EnclosurePressure } from './EnclosurePressure.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,33 @@ import type {
 
 export namespace TamakiAuthority {
   export type PropertyKeys =
+    | 'authorityDigest'
     | 'authorityScope'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'delegatedTo'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grantedAt'
     | 'isRevoked'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revokedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedObservations: BoundedObservation.ObjectSet;
+    readonly expressions: AsobiExpression.ObjectSet;
+    readonly pressureRecords: EnclosurePressure.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AuthorityDigest'
+     */
+    readonly authorityDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,15 +54,15 @@ export namespace TamakiAuthority {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DelegatedTo'
+     *   display name: 'CreatedAt'
      */
-    readonly delegatedTo: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +90,27 @@ export namespace TamakiAuthority {
     /**
      *   property status: active
      *
-     *   display name: 'GrantedAt'
-     */
-    readonly grantedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsRevoked'
      */
     readonly isRevoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RevokedAt'
+     */
+    readonly revokedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface TamakiAuthority extends $ObjectTypeDefinition {
     strictProps: TamakiAuthority.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TamakiAuthority';
-    description: 'Organism-level authority record retained by Tamaki over the asobi organ.';
+    description: 'Organism-level authority retained by Tamaki, governing actor boundaries and egress posture.';
     displayName: 'Tamaki Authority';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,25 @@ export interface TamakiAuthority extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedObservations: $ObjectMetadata.Link<BoundedObservation, true>;
+      expressions: $ObjectMetadata.Link<AsobiExpression, true>;
+      pressureRecords: $ObjectMetadata.Link<EnclosurePressure, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AuthorityDigest'
+       */
+      authorityDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,15 +190,15 @@ export interface TamakiAuthority extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DelegatedTo'
+       *   display name: 'CreatedAt'
        */
-      delegatedTo: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +226,27 @@ export interface TamakiAuthority extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantedAt'
-       */
-      grantedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsRevoked'
        */
       isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RevokedAt'
+       */
+      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

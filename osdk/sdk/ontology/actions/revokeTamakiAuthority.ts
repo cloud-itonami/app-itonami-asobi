@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeTamakiAuthority {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    authorityDigest: {
+      displayName: 'AuthorityDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     authorityScope: {
       displayName: 'AuthorityScope';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +34,6 @@ export namespace revokeTamakiAuthority {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    delegatedTo: {
-      displayName: 'DelegatedTo';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,17 +59,29 @@ export namespace revokeTamakiAuthority {
       nullable: false;
       type: 'string';
     };
-    grantedAt: {
-      displayName: 'GrantedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     isRevoked: {
       displayName: 'IsRevoked';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revokedAt: {
+      displayName: 'RevokedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,14 +98,16 @@ export namespace revokeTamakiAuthority {
   };
 
   /**
-   * Revoke organism-level authority previously granted to a sibling actor.
+   * Revokes organism-level Tamaki authority for a given scope, recording the revocation timestamp.
    */
   export interface Params {
+    readonly authorityDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly authorityScope: ActionParam.PrimitiveType<'string'>;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly delegatedTo: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,9 +117,13 @@ export namespace revokeTamakiAuthority {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly grantedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isRevoked: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace revokeTamakiAuthority {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Revoke organism-level authority previously granted to a sibling actor.
+     * Revokes organism-level Tamaki authority for a given scope, recording the revocation timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeTamakiAuthority.Params,
@@ -124,28 +148,31 @@ export namespace revokeTamakiAuthority {
 }
 
 /**
- * Revoke organism-level authority previously granted to a sibling actor.
+ * Revokes organism-level Tamaki authority for a given scope, recording the revocation timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} authorityDigest
  * @param {ActionParam.PrimitiveType<"string">} authorityScope
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} delegatedTo
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} grantedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
+ * @param {ActionParam.PrimitiveType<"boolean">} isRevoked
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [revokedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface revokeTamakiAuthority extends ActionDefinition<revokeTamakiAuthority.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeTamakiAuthority';
-    description: 'Revoke organism-level authority previously granted to a sibling actor.';
+    description: 'Revokes organism-level Tamaki authority for a given scope, recording the revocation timestamp.';
     displayName: 'Revoke Tamaki Authority';
     modifiedEntities: {
       TamakiAuthority: {

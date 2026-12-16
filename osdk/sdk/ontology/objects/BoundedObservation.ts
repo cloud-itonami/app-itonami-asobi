@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { AsobiExpression } from './AsobiExpression.js';
 import type { SourceRecord } from './SourceRecord.js';
-import type { TamakiAuthority } from './TamakiAuthority.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +18,33 @@ import type {
 
 export namespace BoundedObservation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'emittedAt'
     | 'entityId'
     | 'executionMode'
-    | 'gateCompliance'
     | 'governanceStatus'
-    | 'observationContent'
-    | 'observationIndex'
+    | 'isEgressPermitted'
+    | 'observationDigest'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceActorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorityRecord: $SingleLinkAccessor<TamakiAuthority>;
-    readonly referencedRecords: SourceRecord.ObjectSet;
+    readonly expression: $SingleLinkAccessor<AsobiExpression>;
+    readonly sourceRecord: $SingleLinkAccessor<SourceRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,27 +78,39 @@ export namespace BoundedObservation {
     /**
      *   property status: active
      *
-     *   display name: 'GateCompliance'
-     */
-    readonly gateCompliance: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationContent'
+     *   display name: 'IsEgressPermitted'
      */
-    readonly observationContent: $PropType['string'] | undefined;
+    readonly isEgressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationIndex'
+     *   display name: 'ObservationDigest'
      */
-    readonly observationIndex: $PropType['integer'] | undefined;
+    readonly observationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceActorId'
+     */
+    readonly sourceActorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface BoundedObservation extends $ObjectTypeDefinition {
     strictProps: BoundedObservation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BoundedObservation';
-    description: 'An observation proposed by the actor-asobi organ under the gates defined in manifest.edn.';
+    description: 'A bounded observation emitted by the asobi actor under the gates defined in manifest.edn.';
     displayName: 'Bounded Observation';
     icon: {
       type: 'blueprint';
@@ -141,19 +162,25 @@ export interface BoundedObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorityRecord: $ObjectMetadata.Link<TamakiAuthority, false>;
-      referencedRecords: $ObjectMetadata.Link<SourceRecord, true>;
+      expression: $ObjectMetadata.Link<AsobiExpression, false>;
+      sourceRecord: $ObjectMetadata.Link<SourceRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,27 +214,39 @@ export interface BoundedObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateCompliance'
-       */
-      gateCompliance: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationContent'
+       *   display name: 'IsEgressPermitted'
        */
-      observationContent: $PropertyDef<'string', 'nullable', 'single'>;
+      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationIndex'
+       *   display name: 'ObservationDigest'
        */
-      observationIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      observationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceActorId'
+       */
+      sourceActorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

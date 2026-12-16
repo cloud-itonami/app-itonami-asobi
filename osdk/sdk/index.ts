@@ -14,6 +14,8 @@ export {
   AsobiExpression,
   BoundedObservation,
   EnclosurePressure,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ParticipationAccess,
   SourceRecord,
   TamakiAuthority,

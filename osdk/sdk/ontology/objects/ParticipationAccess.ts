@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AsobiExpression } from './AsobiExpression.js';
 import type { EnclosurePressure } from './EnclosurePressure.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,37 +17,44 @@ import type {
 
 export namespace ParticipationAccess {
   export type PropertyKeys =
-    | 'accessMode'
-    | 'accessPressure'
+    | 'accessDigest'
+    | 'accessScope'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'grantedAt'
     | 'isActive'
-    | 'openedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly expression: $SingleLinkAccessor<AsobiExpression>;
-    readonly pressureSignal: $SingleLinkAccessor<EnclosurePressure>;
-    readonly pressureSignals: EnclosurePressure.ObjectSet;
+    readonly pressureRecord: $SingleLinkAccessor<EnclosurePressure>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccessMode'
+     *   display name: 'AccessDigest'
      */
-    readonly accessMode: $PropType['string'] | undefined;
+    readonly accessDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AccessPressure'
+     *   display name: 'AccessScope'
      */
-    readonly accessPressure: $PropType['double'] | undefined;
+    readonly accessScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +88,27 @@ export namespace ParticipationAccess {
     /**
      *   property status: active
      *
+     *   display name: 'GrantedAt'
+     */
+    readonly grantedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsActive'
      */
     readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpenedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly openedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -133,7 +151,7 @@ export interface ParticipationAccess extends $ObjectTypeDefinition {
     strictProps: ParticipationAccess.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ParticipationAccess';
-    description: 'A record of participation access granted or requested within the asobi organ, mapped toward opening.';
+    description: 'A governed access grant enabling participation in asobi cultural-expression activities.';
     displayName: 'Participation Access';
     icon: {
       type: 'blueprint';
@@ -142,15 +160,13 @@ export interface ParticipationAccess extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      expression: $ObjectMetadata.Link<AsobiExpression, false>;
-      pressureSignal: $ObjectMetadata.Link<EnclosurePressure, false>;
-      pressureSignals: $ObjectMetadata.Link<EnclosurePressure, true>;
+      pressureRecord: $ObjectMetadata.Link<EnclosurePressure, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -159,15 +175,21 @@ export interface ParticipationAccess extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AccessMode'
+       *   display name: 'AccessDigest'
        */
-      accessMode: $PropertyDef<'string', 'nullable', 'single'>;
+      accessDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AccessPressure'
+       *   display name: 'AccessScope'
        */
-      accessPressure: $PropertyDef<'double', 'nullable', 'single'>;
+      accessScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,15 +223,27 @@ export interface ParticipationAccess extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GrantedAt'
+       */
+      grantedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpenedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

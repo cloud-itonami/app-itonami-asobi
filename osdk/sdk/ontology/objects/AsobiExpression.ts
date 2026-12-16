@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ParticipationAccess } from './ParticipationAccess.js';
+import type { BoundedObservation } from './BoundedObservation.js';
+import type { TamakiAuthority } from './TamakiAuthority.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +20,35 @@ import type {
 
 export namespace AsobiExpression {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'expressionDigest'
     | 'expressionKind'
-    | 'expressionTitle'
     | 'governanceStatus'
     | 'isBounded'
-    | 'proposedAt'
+    | 'ontologyVerificationState'
+    | 'openingPriority'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly accessRecords: ParticipationAccess.ObjectSet;
+    readonly authorityRecord: $SingleLinkAccessor<TamakiAuthority>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly observations: BoundedObservation.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +76,15 @@ export namespace AsobiExpression {
     /**
      *   property status: active
      *
-     *   display name: 'ExpressionKind'
+     *   display name: 'ExpressionDigest'
      */
-    readonly expressionKind: $PropType['string'] | undefined;
+    readonly expressionDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExpressionTitle'
+     *   display name: 'ExpressionKind'
      */
-    readonly expressionTitle: $PropType['string'] | undefined;
+    readonly expressionKind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +100,21 @@ export namespace AsobiExpression {
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OpeningPriority'
+     */
+    readonly openingPriority: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +157,8 @@ export interface AsobiExpression extends $ObjectTypeDefinition {
     strictProps: AsobiExpression.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AsobiExpression';
-    description: 'A bounded cultural or play expression proposed by the actor-asobi organ under manifest.edn gates.';
-    displayName: 'Cultural Expression';
+    description: 'A bounded cultural-expression artifact proposed by the asobi actor under manifest.edn gates.';
+    displayName: 'Asobi Expression';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +166,27 @@ export interface AsobiExpression extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      accessRecords: $ObjectMetadata.Link<ParticipationAccess, true>;
+      authorityRecord: $ObjectMetadata.Link<TamakiAuthority, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      observations: $ObjectMetadata.Link<BoundedObservation, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,15 +214,15 @@ export interface AsobiExpression extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpressionKind'
+       *   display name: 'ExpressionDigest'
        */
-      expressionKind: $PropertyDef<'string', 'nullable', 'single'>;
+      expressionDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExpressionTitle'
+       *   display name: 'ExpressionKind'
        */
-      expressionTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      expressionKind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +238,21 @@ export interface AsobiExpression extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OpeningPriority'
+       */
+      openingPriority: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
