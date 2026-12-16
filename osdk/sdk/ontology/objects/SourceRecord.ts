@@ -17,23 +17,32 @@ import type {
 
 export namespace SourceRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'ingestedAt'
-    | 'isReferenced'
-    | 'ownerActor'
-    | 'recordKind'
+    | 'ingestionCount'
+    | 'ontologyVerificationState'
+    | 'ownerActorId'
+    | 'recordDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly observation: $SingleLinkAccessor<BoundedObservation>;
+    readonly observations: BoundedObservation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace SourceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsReferenced'
+     *   display name: 'IngestionCount'
      */
-    readonly isReferenced: $PropType['boolean'] | undefined;
+    readonly ingestionCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OwnerActor'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ownerActor: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordKind'
+     *   display name: 'OwnerActorId'
      */
-    readonly recordKind: $PropType['string'] | undefined;
+    readonly ownerActorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecordDigest'
+     */
+    readonly recordDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface SourceRecord extends $ObjectTypeDefinition {
     strictProps: SourceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SourceRecord';
-    description: 'A source record owned by a sibling actor within the Etzhayyim artificial organism.';
+    description: 'A source record owned by a sibling actor, ingested into the asobi organ for bounded observation.';
     displayName: 'Source Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface SourceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observation: $ObjectMetadata.Link<BoundedObservation, false>;
+      observations: $ObjectMetadata.Link<BoundedObservation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface SourceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReferenced'
+       *   display name: 'IngestionCount'
        */
-      isReferenced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ingestionCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OwnerActor'
+       *   display name: 'OntologyVerificationState'
        */
-      ownerActor: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordKind'
+       *   display name: 'OwnerActorId'
        */
-      recordKind: $PropertyDef<'string', 'nullable', 'single'>;
+      ownerActorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecordDigest'
+       */
+      recordDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

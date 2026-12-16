@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestSourceRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,25 +50,37 @@ export namespace ingestSourceRecord {
     ingestedAt: {
       displayName: 'IngestedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    isReferenced: {
-      displayName: 'IsReferenced';
+    ingestionCount: {
+      displayName: 'IngestionCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    ownerActor: {
-      displayName: 'OwnerActor';
+    ownerActorId: {
+      displayName: 'OwnerActorId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    recordKind: {
-      displayName: 'RecordKind';
+    recordDigest: {
+      displayName: 'RecordDigest';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,9 +98,11 @@ export namespace ingestSourceRecord {
   };
 
   /**
-   * Ingest a new source record from a sibling actor into the asobi organ graph.
+   * Ingests a source record owned by a sibling actor into the asobi organ, computing the record digest and incrementing the ingestion count.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +113,17 @@ export namespace ingestSourceRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ingestedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly isReferenced?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ingestionCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly ownerActor: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordKind: ActionParam.PrimitiveType<'string'>;
+    readonly ownerActorId: ActionParam.PrimitiveType<'string'>;
+
+    readonly recordDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace ingestSourceRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingest a new source record from a sibling actor into the asobi organ graph.
+     * Ingests a source record owned by a sibling actor into the asobi organ, computing the record digest and incrementing the ingestion count.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestSourceRecord.Params,
@@ -124,28 +148,31 @@ export namespace ingestSourceRecord {
 }
 
 /**
- * Ingest a new source record from a sibling actor into the asobi organ graph.
+ * Ingests a source record owned by a sibling actor into the asobi organ, computing the record digest and incrementing the ingestion count.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} ingestedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [isReferenced]
- * @param {ActionParam.PrimitiveType<"string">} ownerActor
- * @param {ActionParam.PrimitiveType<"string">} recordKind
+ * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} ingestionCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} ownerActorId
+ * @param {ActionParam.PrimitiveType<"string">} recordDigest
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestSourceRecord extends ActionDefinition<ingestSourceRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestSourceRecord';
-    description: 'Ingest a new source record from a sibling actor into the asobi organ graph.';
+    description: 'Ingests a source record owned by a sibling actor into the asobi organ, computing the record digest and incrementing the ingestion count.';
     displayName: 'Ingest Source Record';
     modifiedEntities: {
       SourceRecord: {

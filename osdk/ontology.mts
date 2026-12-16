@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,119 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-asobi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objAsobiExpression = defineObject({
   apiName: "AsobiExpression",
-  displayName: "Cultural Expression",
-  pluralDisplayName: "Cultural Expressions",
-  description: "A bounded cultural or play expression proposed by the actor-asobi organ under manifest.edn gates.",
+  displayName: "Asobi Expression",
+  pluralDisplayName: "Asobi Expressions",
+  description: "A bounded cultural-expression artifact proposed by the asobi actor under manifest.edn gates.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    expressionTitle: str(),
     expressionKind: str(),
-    proposedAt: ts(),
+    expressionDigest: str(),
+    openingPriority: dbl(),
     isBounded: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objParticipationAccess = defineObject({
-  apiName: "ParticipationAccess",
-  displayName: "Participation Access",
-  pluralDisplayName: "Participation Accesses",
-  description: "A record of participation access granted or requested within the asobi organ, mapped toward opening.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    accessMode: str(),
-    accessPressure: dbl(),
-    openedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objEnclosurePressure = defineObject({
-  apiName: "EnclosurePressure",
-  displayName: "Enclosure Pressure",
-  pluralDisplayName: "Enclosure Pressures",
-  description: "A measured signal of enclosure pressure that the asobi organ maps toward opening.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    pressureSource: str(),
-    pressureMagnitude: dbl(),
-    detectedAt: ts(),
-    isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,43 +154,75 @@ export const objBoundedObservation = defineObject({
   apiName: "BoundedObservation",
   displayName: "Bounded Observation",
   pluralDisplayName: "Bounded Observations",
-  description: "An observation proposed by the actor-asobi organ under the gates defined in manifest.edn.",
+  description: "A bounded observation emitted by the asobi actor under the gates defined in manifest.edn.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    observationContent: str(),
-    gateCompliance: bool(),
+    observationDigest: str(),
+    sourceActorId: str(),
+    isEgressPermitted: bool(),
     emittedAt: ts(),
-    observationIndex: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objTamakiAuthority = defineObject({
-  apiName: "TamakiAuthority",
-  displayName: "Tamaki Authority",
-  pluralDisplayName: "Tamaki Authoritys",
-  description: "Organism-level authority record retained by Tamaki over the asobi organ.",
+export const objEnclosurePressure = defineObject({
+  apiName: "EnclosurePressure",
+  displayName: "Enclosure Pressure",
+  pluralDisplayName: "Enclosure Pressures",
+  description: "A measured pressure signal indicating enclosure conditions that must be resolved toward opening.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    authorityScope: str(),
-    delegatedTo: str(),
+    pressureMagnitude: dbl(),
+    pressureSource: str(),
+    isResolved: bool(),
+    detectedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objParticipationAccess = defineObject({
+  apiName: "ParticipationAccess",
+  displayName: "Participation Access",
+  pluralDisplayName: "Participation Accesses",
+  description: "A governed access grant enabling participation in asobi cultural-expression activities.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    accessScope: str(),
+    accessDigest: str(),
+    isActive: bool(),
     grantedAt: ts(),
-    isRevoked: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,38 +232,67 @@ export const objSourceRecord = defineObject({
   apiName: "SourceRecord",
   displayName: "Source Record",
   pluralDisplayName: "Source Records",
-  description: "A source record owned by a sibling actor within the Etzhayyim artificial organism.",
+  description: "A source record owned by a sibling actor, ingested into the asobi organ for bounded observation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    ownerActor: str(),
-    recordKind: str(),
+    recordDigest: str(),
+    ownerActorId: str(),
+    ingestionCount: int(),
     ingestedAt: ts(),
-    isReferenced: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkExpressionHasAccess = defineLink({
-  apiName: "expressionHasAccess",
+export const objTamakiAuthority = defineObject({
+  apiName: "TamakiAuthority",
+  displayName: "Tamaki Authority",
+  pluralDisplayName: "Tamaki Authoritys",
+  description: "Organism-level authority retained by Tamaki, governing actor boundaries and egress posture.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    authorityScope: str(),
+    authorityDigest: str(),
+    isRevoked: bool(),
+    revokedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkExpressionObservation = defineLink({
+  apiName: "expressionObservation",
   one: {
     object: objAsobiExpression,
     metadata: {
-      apiName: "accessRecords",
-      displayName: "accessRecords",
-      pluralDisplayName: "accessRecords",
+      apiName: "observations",
+      displayName: "observations",
+      pluralDisplayName: "observations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objParticipationAccess,
+    object: objBoundedObservation,
     metadata: {
       apiName: "expression",
       displayName: "expression",
@@ -241,65 +303,65 @@ export const linkExpressionHasAccess = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAccessDrivenByPressure = defineLink({
-  apiName: "accessDrivenByPressure",
+export const linkPressureAccessResolution = defineLink({
+  apiName: "pressureAccessResolution",
   one: {
-    object: objParticipationAccess,
-    metadata: {
-      apiName: "pressureSignals",
-      displayName: "pressureSignals",
-      pluralDisplayName: "pressureSignals",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objEnclosurePressure,
     metadata: {
-      apiName: "accessRecord",
-      displayName: "accessRecord",
-      pluralDisplayName: "accessRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkObservationReferencesRecord = defineLink({
-  apiName: "observationReferencesRecord",
-  one: {
-    object: objBoundedObservation,
-    metadata: {
-      apiName: "referencedRecords",
-      displayName: "referencedRecords",
-      pluralDisplayName: "referencedRecords",
+      apiName: "accessGrants",
+      displayName: "accessGrants",
+      pluralDisplayName: "accessGrants",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSourceRecord,
+    object: objParticipationAccess,
     metadata: {
-      apiName: "observation",
-      displayName: "observation",
-      pluralDisplayName: "observation",
+      apiName: "pressureRecord",
+      displayName: "pressureRecord",
+      pluralDisplayName: "pressureRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAuthorityGovernsObservation = defineLink({
-  apiName: "authorityGovernsObservation",
+export const linkSourceRecordObservation = defineLink({
+  apiName: "sourceRecordObservation",
+  one: {
+    object: objSourceRecord,
+    metadata: {
+      apiName: "observations",
+      displayName: "observations",
+      pluralDisplayName: "observations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBoundedObservation,
+    metadata: {
+      apiName: "sourceRecord",
+      displayName: "sourceRecord",
+      pluralDisplayName: "sourceRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkAuthorityExpression = defineLink({
+  apiName: "authorityExpression",
   one: {
     object: objTamakiAuthority,
     metadata: {
-      apiName: "governedObservations",
-      displayName: "governedObservations",
-      pluralDisplayName: "governedObservations",
+      apiName: "expressions",
+      displayName: "expressions",
+      pluralDisplayName: "expressions",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBoundedObservation,
+    object: objAsobiExpression,
     metadata: {
       apiName: "authorityRecord",
       displayName: "authorityRecord",
@@ -310,97 +372,86 @@ export const linkAuthorityGovernsObservation = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPressureMappedToAccess = defineLink({
-  apiName: "pressureMappedToAccess",
+export const linkAuthorityPressure = defineLink({
+  apiName: "authorityPressure",
   one: {
-    object: objEnclosurePressure,
+    object: objTamakiAuthority,
     metadata: {
-      apiName: "mappedAccesses",
-      displayName: "mappedAccesses",
-      pluralDisplayName: "mappedAccesses",
+      apiName: "pressureRecords",
+      displayName: "pressureRecords",
+      pluralDisplayName: "pressureRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objParticipationAccess,
+    object: objEnclosurePressure,
     metadata: {
-      apiName: "pressureSignal",
-      displayName: "pressureSignal",
-      pluralDisplayName: "pressureSignal",
+      apiName: "authorityRecord",
+      displayName: "authorityRecord",
+      pluralDisplayName: "authorityRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "asobiPlayAccessToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "asobiPlayAccessGovernedRecords",
+      displayName: "asobiPlayAccessGovernedRecords",
+      pluralDisplayName: "asobiPlayAccessGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAsobiExpression,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "asobiPlayAccessToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "asobiPlayAccessDomainItems",
+      displayName: "asobiPlayAccessDomainItems",
+      pluralDisplayName: "asobiPlayAccessDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAsobiExpression,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionEmitBoundedObservation = defineCreateObjectAction({
   objectType: objBoundedObservation,
   apiName: "emit-bounded-observation",
   displayName: "Emit Bounded Observation",
-  description: "Propose a new bounded observation under manifest.edn gates and emit it to the KSE topic etzhayyim/actor/asobi.",
+  description: "Emits a new bounded observation from the asobi actor under manifest.edn gates, binding the observation digest and egress posture.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    observationContent: reqStr(),
-    gateCompliance: reqBool(),
-    emittedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionOpenParticipationAccess = defineCreateObjectAction({
-  objectType: objParticipationAccess,
-  apiName: "open-participation-access",
-  displayName: "Open Participation Access",
-  description: "Map enclosure pressure toward opening by granting or extending participation access.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    accessMode: reqStr(),
-    accessPressure: reqDbl(),
-    openedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionResolveEnclosurePressure = defineCreateObjectAction({
-  objectType: objEnclosurePressure,
-  apiName: "resolve-enclosure-pressure",
-  displayName: "Resolve Enclosure Pressure",
-  description: "Mark an enclosure pressure signal as resolved after mapping it toward opening.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    pressureSource: reqStr(),
-    pressureMagnitude: reqDbl(),
-    detectedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRevokeTamakiAuthority = defineCreateObjectAction({
-  objectType: objTamakiAuthority,
-  apiName: "revoke-tamaki-authority",
-  displayName: "Revoke Tamaki Authority",
-  description: "Revoke organism-level authority previously granted to a sibling actor.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    authorityScope: reqStr(),
-    delegatedTo: reqStr(),
-    grantedAt: reqTs(),
+    observationDigest: reqStr(),
+    sourceActorId: reqStr(),
+    isEgressPermitted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -413,13 +464,70 @@ export const actionIngestSourceRecord = defineCreateObjectAction({
   objectType: objSourceRecord,
   apiName: "ingest-source-record",
   displayName: "Ingest Source Record",
-  description: "Ingest a new source record from a sibling actor into the asobi organ graph.",
+  description: "Ingests a source record owned by a sibling actor into the asobi organ, computing the record digest and incrementing the ingestion count.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    ownerActor: reqStr(),
-    recordKind: reqStr(),
-    ingestedAt: reqTs(),
+    recordDigest: reqStr(),
+    ownerActorId: reqStr(),
+    ingestionCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionOpenParticipationAccess = defineCreateObjectAction({
+  objectType: objParticipationAccess,
+  apiName: "open-participation-access",
+  displayName: "Open Participation Access",
+  description: "Grants participation access by resolving enclosure pressure toward opening, binding the access digest and scope.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    accessScope: reqStr(),
+    accessDigest: reqStr(),
+    isActive: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionResolveEnclosurePressure = defineCreateObjectAction({
+  objectType: objEnclosurePressure,
+  apiName: "resolve-enclosure-pressure",
+  displayName: "Resolve Enclosure Pressure",
+  description: "Marks an enclosure pressure record as resolved toward opening, recording the resolution timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    pressureMagnitude: reqDbl(),
+    pressureSource: reqStr(),
+    isResolved: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRevokeTamakiAuthority = defineCreateObjectAction({
+  objectType: objTamakiAuthority,
+  apiName: "revoke-tamaki-authority",
+  displayName: "Revoke Tamaki Authority",
+  description: "Revokes organism-level Tamaki authority for a given scope, recording the revocation timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    authorityScope: reqStr(),
+    authorityDigest: reqStr(),
+    isRevoked: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

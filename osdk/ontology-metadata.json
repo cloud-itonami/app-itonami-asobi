@@ -2,7 +2,7 @@
   "actionTypes": {
     "emit-bounded-observation": {
       "apiName": "emit-bounded-observation",
-      "description": "Propose a new bounded observation under manifest.edn gates and emit it to the KSE topic etzhayyim/actor/asobi.",
+      "description": "Emits a new bounded observation from the asobi actor under manifest.edn gates, binding the observation digest and egress posture.",
       "displayName": "Emit Bounded Observation",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -35,7 +44,7 @@
           },
           "description": "",
           "displayName": "EmittedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -74,15 +83,6 @@
             }
           }
         },
-        "gateCompliance": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "GateCompliance",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -118,22 +118,49 @@
             }
           }
         },
-        "observationContent": {
+        "isEgressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsEgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "observationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservationContent",
+          "displayName": "ObservationDigest",
           "required": true,
           "typeClasses": []
         },
-        "observationIndex": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ObservationIndex",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceActorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceActorId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "ingest-source-record": {
       "apiName": "ingest-source-record",
-      "description": "Ingest a new source record from a sibling actor into the asobi organ graph.",
+      "description": "Ingests a source record owned by a sibling actor into the asobi organ, computing the record digest and incrementing the ingestion count.",
       "displayName": "Ingest Source Record",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -264,34 +300,52 @@
           },
           "description": "",
           "displayName": "IngestedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "isReferenced": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsReferenced",
           "required": false,
           "typeClasses": []
         },
-        "ownerActor": {
+        "ingestionCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "OwnerActor",
+          "displayName": "IngestionCount",
           "required": true,
           "typeClasses": []
         },
-        "recordKind": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecordKind",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "ownerActorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OwnerActorId",
           "required": true,
+          "typeClasses": []
+        },
+        "recordDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecordDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +372,7 @@
     },
     "open-participation-access": {
       "apiName": "open-participation-access",
-      "description": "Map enclosure pressure toward opening by granting or extending participation access.",
+      "description": "Grants participation access by resolving enclosure pressure toward opening, binding the access digest and scope.",
       "displayName": "Open Participation Access",
       "operations": [
         {
@@ -327,22 +381,31 @@
         }
       ],
       "parameters": {
-        "accessMode": {
+        "accessDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AccessMode",
+          "displayName": "AccessDigest",
           "required": true,
           "typeClasses": []
         },
-        "accessPressure": {
+        "accessScope": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AccessPressure",
+          "displayName": "AccessScope",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -351,322 +414,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "openedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "OpenedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.open-participation-access",
-      "status": "ACTIVE"
-    },
-    "resolve-enclosure-pressure": {
-      "apiName": "resolve-enclosure-pressure",
-      "description": "Mark an enclosure pressure signal as resolved after mapping it toward opening.",
-      "displayName": "Resolve Enclosure Pressure",
-      "operations": [
-        {
-          "objectTypeApiName": "EnclosurePressure",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "detectedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DetectedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isResolved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsResolved",
-          "required": false,
-          "typeClasses": []
-        },
-        "pressureMagnitude": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PressureMagnitude",
-          "required": true,
-          "typeClasses": []
-        },
-        "pressureSource": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PressureSource",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.resolve-enclosure-pressure",
-      "status": "ACTIVE"
-    },
-    "revoke-tamaki-authority": {
-      "apiName": "revoke-tamaki-authority",
-      "description": "Revoke organism-level authority previously granted to a sibling actor.",
-      "displayName": "Revoke Tamaki Authority",
-      "operations": [
-        {
-          "objectTypeApiName": "TamakiAuthority",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "authorityScope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AuthorityScope",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "delegatedTo": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DelegatedTo",
           "required": true,
           "typeClasses": []
         },
@@ -756,8 +503,369 @@
           },
           "description": "",
           "displayName": "GrantedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
           "required": true,
           "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.open-participation-access",
+      "status": "ACTIVE"
+    },
+    "resolve-enclosure-pressure": {
+      "apiName": "resolve-enclosure-pressure",
+      "description": "Marks an enclosure pressure record as resolved toward opening, recording the resolution timestamp.",
+      "displayName": "Resolve Enclosure Pressure",
+      "operations": [
+        {
+          "objectTypeApiName": "EnclosurePressure",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "detectedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DetectedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsResolved",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pressureMagnitude": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PressureMagnitude",
+          "required": true,
+          "typeClasses": []
+        },
+        "pressureSource": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PressureSource",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.resolve-enclosure-pressure",
+      "status": "ACTIVE"
+    },
+    "revoke-tamaki-authority": {
+      "apiName": "revoke-tamaki-authority",
+      "description": "Revokes organism-level Tamaki authority for a given scope, recording the revocation timestamp.",
+      "displayName": "Revoke Tamaki Authority",
+      "operations": [
+        {
+          "objectTypeApiName": "TamakiAuthority",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "authorityDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AuthorityDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "authorityScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AuthorityScope",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
         "isRevoked": {
           "dataType": {
@@ -765,6 +873,33 @@
           },
           "description": "",
           "displayName": "IsRevoked",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revokedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RevokedAt",
           "required": false,
           "typeClasses": []
         },
@@ -793,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-asobi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AsobiExpression": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,11 +1039,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "accessRecords",
+          "apiName": "observations",
           "cardinality": "MANY",
-          "displayName": "accessRecords",
-          "linkTypeRid": "ri.AsobiExpression.expression-has-access.ParticipationAccess",
-          "objectTypeApiName": "ParticipationAccess",
+          "displayName": "observations",
+          "linkTypeRid": "ri.AsobiExpression.expression-observation.BoundedObservation",
+          "objectTypeApiName": "BoundedObservation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "authorityRecord",
+          "cardinality": "ONE",
+          "displayName": "authorityRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TamakiAuthority.authority-expression.AsobiExpression",
+          "objectTypeApiName": "TamakiAuthority",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.asobi-play-access-to-repository-anchor.AsobiExpression",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.asobi-play-access-to-canonical-parent.AsobiExpression",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -924,8 +1078,8 @@
         "aliases": [],
         "apiName": "AsobiExpression",
         "datasources": [],
-        "description": "A bounded cultural or play expression proposed by the actor-asobi organ under manifest.edn gates.",
-        "displayName": "Cultural Expression",
+        "description": "A bounded cultural-expression artifact proposed by the asobi actor under manifest.edn gates.",
+        "displayName": "Asobi Expression",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -934,6 +1088,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AsobiExpression.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -982,24 +1148,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expressionKind": {
+          "expressionDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExpressionKind",
-            "rid": "ri.AsobiExpression.expressionKind",
+            "displayName": "ExpressionDigest",
+            "rid": "ri.AsobiExpression.expressionDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expressionTitle": {
+          "expressionKind": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExpressionTitle",
-            "rid": "ri.AsobiExpression.expressionTitle",
+            "displayName": "ExpressionKind",
+            "rid": "ri.AsobiExpression.expressionKind",
             "status": {
               "type": "active"
             },
@@ -1030,12 +1196,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ProposedAt",
-            "rid": "ri.AsobiExpression.proposedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AsobiExpression.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "openingPriority": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OpeningPriority",
+            "rid": "ri.AsobiExpression.openingPriority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AsobiExpression.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1076,7 +1266,7 @@
     "BoundedObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1085,20 +1275,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "referencedRecords",
-          "cardinality": "MANY",
-          "displayName": "referencedRecords",
-          "linkTypeRid": "ri.BoundedObservation.observation-references-record.SourceRecord",
-          "objectTypeApiName": "SourceRecord",
+          "apiName": "expression",
+          "cardinality": "ONE",
+          "displayName": "expression",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AsobiExpression.expression-observation.BoundedObservation",
+          "objectTypeApiName": "AsobiExpression",
           "status": "ACTIVE"
         },
         {
-          "apiName": "authorityRecord",
+          "apiName": "sourceRecord",
           "cardinality": "ONE",
-          "displayName": "authorityRecord",
+          "displayName": "sourceRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TamakiAuthority.authority-governs-observation.BoundedObservation",
-          "objectTypeApiName": "TamakiAuthority",
+          "linkTypeRid": "ri.SourceRecord.source-record-observation.BoundedObservation",
+          "objectTypeApiName": "SourceRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1106,7 +1297,7 @@
         "aliases": [],
         "apiName": "BoundedObservation",
         "datasources": [],
-        "description": "An observation proposed by the actor-asobi organ under the gates defined in manifest.edn.",
+        "description": "A bounded observation emitted by the asobi actor under the gates defined in manifest.edn.",
         "displayName": "Bounded Observation",
         "icon": {
           "color": "#2D72D2",
@@ -1116,6 +1307,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BoundedObservation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1176,18 +1379,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateCompliance": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "GateCompliance",
-            "rid": "ri.BoundedObservation.gateCompliance",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1200,24 +1391,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationContent": {
+          "isEgressPermitted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ObservationContent",
-            "rid": "ri.BoundedObservation.observationContent",
+            "displayName": "IsEgressPermitted",
+            "rid": "ri.BoundedObservation.isEgressPermitted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationIndex": {
+          "observationDigest": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ObservationIndex",
-            "rid": "ri.BoundedObservation.observationIndex",
+            "displayName": "ObservationDigest",
+            "rid": "ri.BoundedObservation.observationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BoundedObservation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BoundedObservation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceActorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceActorId",
+            "rid": "ri.BoundedObservation.sourceActorId",
             "status": {
               "type": "active"
             },
@@ -1258,7 +1485,7 @@
     "EnclosurePressure": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1267,20 +1494,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "accessRecord",
-          "cardinality": "ONE",
-          "displayName": "accessRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ParticipationAccess.access-driven-by-pressure.EnclosurePressure",
+          "apiName": "accessGrants",
+          "cardinality": "MANY",
+          "displayName": "accessGrants",
+          "linkTypeRid": "ri.EnclosurePressure.pressure-access-resolution.ParticipationAccess",
           "objectTypeApiName": "ParticipationAccess",
           "status": "ACTIVE"
         },
         {
-          "apiName": "mappedAccesses",
-          "cardinality": "MANY",
-          "displayName": "mappedAccesses",
-          "linkTypeRid": "ri.EnclosurePressure.pressure-mapped-to-access.ParticipationAccess",
-          "objectTypeApiName": "ParticipationAccess",
+          "apiName": "authorityRecord",
+          "cardinality": "ONE",
+          "displayName": "authorityRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TamakiAuthority.authority-pressure.EnclosurePressure",
+          "objectTypeApiName": "TamakiAuthority",
           "status": "ACTIVE"
         }
       ],
@@ -1288,7 +1515,7 @@
         "aliases": [],
         "apiName": "EnclosurePressure",
         "datasources": [],
-        "description": "A measured signal of enclosure pressure that the asobi organ maps toward opening.",
+        "description": "A measured pressure signal indicating enclosure conditions that must be resolved toward opening.",
         "displayName": "Enclosure Pressure",
         "icon": {
           "color": "#2D72D2",
@@ -1298,6 +1525,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EnclosurePressure.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1382,6 +1621,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EnclosurePressure.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "pressureMagnitude": {
             "dataType": {
               "type": "double"
@@ -1400,6 +1651,18 @@
             },
             "displayName": "PressureSource",
             "rid": "ri.EnclosurePressure.pressureSource",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EnclosurePressure.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1440,7 +1703,7 @@
     "ParticipationAccess": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1449,28 +1712,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "expression",
+          "apiName": "pressureRecord",
           "cardinality": "ONE",
-          "displayName": "expression",
+          "displayName": "pressureRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AsobiExpression.expression-has-access.ParticipationAccess",
-          "objectTypeApiName": "AsobiExpression",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "pressureSignals",
-          "cardinality": "MANY",
-          "displayName": "pressureSignals",
-          "linkTypeRid": "ri.ParticipationAccess.access-driven-by-pressure.EnclosurePressure",
-          "objectTypeApiName": "EnclosurePressure",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "pressureSignal",
-          "cardinality": "ONE",
-          "displayName": "pressureSignal",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EnclosurePressure.pressure-mapped-to-access.ParticipationAccess",
+          "linkTypeRid": "ri.EnclosurePressure.pressure-access-resolution.ParticipationAccess",
           "objectTypeApiName": "EnclosurePressure",
           "status": "ACTIVE"
         }
@@ -1479,7 +1725,7 @@
         "aliases": [],
         "apiName": "ParticipationAccess",
         "datasources": [],
-        "description": "A record of participation access granted or requested within the asobi organ, mapped toward opening.",
+        "description": "A governed access grant enabling participation in asobi cultural-expression activities.",
         "displayName": "Participation Access",
         "icon": {
           "color": "#2D72D2",
@@ -1489,24 +1735,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "accessMode": {
+          "accessDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AccessMode",
-            "rid": "ri.ParticipationAccess.accessMode",
+            "displayName": "AccessDigest",
+            "rid": "ri.ParticipationAccess.accessDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "accessPressure": {
+          "accessScope": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AccessPressure",
-            "rid": "ri.ParticipationAccess.accessPressure",
+            "displayName": "AccessScope",
+            "rid": "ri.ParticipationAccess.accessScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ParticipationAccess.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1573,6 +1831,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "grantedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GrantedAt",
+            "rid": "ri.ParticipationAccess.grantedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isActive": {
             "dataType": {
               "type": "boolean"
@@ -1585,12 +1855,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "openedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "OpenedAt",
-            "rid": "ri.ParticipationAccess.openedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ParticipationAccess.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ParticipationAccess.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1631,7 +1913,7 @@
     "SourceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1640,11 +1922,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "observation",
-          "cardinality": "ONE",
-          "displayName": "observation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BoundedObservation.observation-references-record.SourceRecord",
+          "apiName": "observations",
+          "cardinality": "MANY",
+          "displayName": "observations",
+          "linkTypeRid": "ri.SourceRecord.source-record-observation.BoundedObservation",
           "objectTypeApiName": "BoundedObservation",
           "status": "ACTIVE"
         }
@@ -1653,7 +1934,7 @@
         "aliases": [],
         "apiName": "SourceRecord",
         "datasources": [],
-        "description": "A source record owned by a sibling actor within the Etzhayyim artificial organism.",
+        "description": "A source record owned by a sibling actor, ingested into the asobi organ for bounded observation.",
         "displayName": "Source Record",
         "icon": {
           "color": "#2D72D2",
@@ -1663,6 +1944,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SourceRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1735,36 +2028,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReferenced": {
+          "ingestionCount": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "IsReferenced",
-            "rid": "ri.SourceRecord.isReferenced",
+            "displayName": "IngestionCount",
+            "rid": "ri.SourceRecord.ingestionCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ownerActor": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OwnerActor",
-            "rid": "ri.SourceRecord.ownerActor",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SourceRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordKind": {
+          "ownerActorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecordKind",
-            "rid": "ri.SourceRecord.recordKind",
+            "displayName": "OwnerActorId",
+            "rid": "ri.SourceRecord.ownerActorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecordDigest",
+            "rid": "ri.SourceRecord.recordDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SourceRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1805,7 +2122,7 @@
     "TamakiAuthority": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1814,11 +2131,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedObservations",
+          "apiName": "expressions",
           "cardinality": "MANY",
-          "displayName": "governedObservations",
-          "linkTypeRid": "ri.TamakiAuthority.authority-governs-observation.BoundedObservation",
-          "objectTypeApiName": "BoundedObservation",
+          "displayName": "expressions",
+          "linkTypeRid": "ri.TamakiAuthority.authority-expression.AsobiExpression",
+          "objectTypeApiName": "AsobiExpression",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "pressureRecords",
+          "cardinality": "MANY",
+          "displayName": "pressureRecords",
+          "linkTypeRid": "ri.TamakiAuthority.authority-pressure.EnclosurePressure",
+          "objectTypeApiName": "EnclosurePressure",
           "status": "ACTIVE"
         }
       ],
@@ -1826,7 +2151,7 @@
         "aliases": [],
         "apiName": "TamakiAuthority",
         "datasources": [],
-        "description": "Organism-level authority record retained by Tamaki over the asobi organ.",
+        "description": "Organism-level authority retained by Tamaki, governing actor boundaries and egress posture.",
         "displayName": "Tamaki Authority",
         "icon": {
           "color": "#2D72D2",
@@ -1836,6 +2161,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "authorityDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AuthorityDigest",
+            "rid": "ri.TamakiAuthority.authorityDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "authorityScope": {
             "dataType": {
               "type": "string"
@@ -1848,24 +2185,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.TamakiAuthority.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TamakiAuthority.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "delegatedTo": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DelegatedTo",
-            "rid": "ri.TamakiAuthority.delegatedTo",
+            "displayName": "CreatedAt",
+            "rid": "ri.TamakiAuthority.createdAt",
             "status": {
               "type": "active"
             },
@@ -1920,24 +2257,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "grantedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GrantedAt",
-            "rid": "ri.TamakiAuthority.grantedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isRevoked": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "IsRevoked",
             "rid": "ri.TamakiAuthority.isRevoked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TamakiAuthority.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TamakiAuthority.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revokedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RevokedAt",
+            "rid": "ri.TamakiAuthority.revokedAt",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2335,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "asobiPlayAccessGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "asobiPlayAccessGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.asobi-play-access-to-repository-anchor.AsobiExpression",
+          "objectTypeApiName": "AsobiExpression",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "asobiPlayAccessDomainItems",
+          "cardinality": "MANY",
+          "displayName": "asobiPlayAccessDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.asobi-play-access-to-canonical-parent.AsobiExpression",
+          "objectTypeApiName": "AsobiExpression",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAsobi",
-    "description": "Governed ontology for the actor-asobi organ that maps participation access and enclosure pressure toward opening without ranking engagement or cultural worth.",
-    "displayName": "Asobi Play & Cultural Expression Ontology",
+    "description": "Governed ontology for the actor-asobi organ, mapping participation access and enclosure pressure toward opening under Tamaki authority.",
+    "displayName": "Asobi Play & Cultural-Expression Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-asobi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

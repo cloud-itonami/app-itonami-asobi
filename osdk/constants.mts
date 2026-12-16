@@ -2,9 +2,31 @@ export const REPO_FULL_NAME = "cloud-itonami/app-itonami-asobi" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-asobi-v1" as const;
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.asobiplayaccess" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiAsobi" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Asobi Play & Cultural Expression Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for the actor-asobi organ that maps participation access and enclosure pressure toward opening without ranking engagement or cultural worth." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Asobi Play & Cultural-Expression Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for the actor-asobi organ, mapping participation access and enclosure pressure toward opening under Tamaki authority." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "asobiPlayAccessToRepositoryAnchor",
+    "fromObject": "AsobiExpression",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "asobiPlayAccessToCanonicalParent",
+    "fromObject": "AsobiExpression",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/asobi-play-access-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -18,15 +40,19 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "AsobiExpression": "entityId",
-  "ParticipationAccess": "entityId",
-  "EnclosurePressure": "entityId",
   "BoundedObservation": "entityId",
-  "TamakiAuthority": "entityId",
-  "SourceRecord": "entityId"
+  "EnclosurePressure": "entityId",
+  "ParticipationAccess": "entityId",
+  "SourceRecord": "entityId",
+  "TamakiAuthority": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "emit-bounded-observation": {
     "objectType": "BoundedObservation",
+    "primaryKey": "entityId"
+  },
+  "ingest-source-record": {
+    "objectType": "SourceRecord",
     "primaryKey": "entityId"
   },
   "open-participation-access": {
@@ -39,10 +65,6 @@ export const ACTION_BINDINGS = {
   },
   "revoke-tamaki-authority": {
     "objectType": "TamakiAuthority",
-    "primaryKey": "entityId"
-  },
-  "ingest-source-record": {
-    "objectType": "SourceRecord",
     "primaryKey": "entityId"
   }
 } as const;

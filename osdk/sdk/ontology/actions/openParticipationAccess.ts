@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace openParticipationAccess {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    accessMode: {
-      displayName: 'AccessMode';
+    accessDigest: {
+      displayName: 'AccessDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    accessPressure: {
-      displayName: 'AccessPressure';
+    accessScope: {
+      displayName: 'AccessScope';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,17 +59,29 @@ export namespace openParticipationAccess {
       nullable: false;
       type: 'string';
     };
+    grantedAt: {
+      displayName: 'GrantedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    openedAt: {
-      displayName: 'OpenedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +98,14 @@ export namespace openParticipationAccess {
   };
 
   /**
-   * Map enclosure pressure toward opening by granting or extending participation access.
+   * Grants participation access by resolving enclosure pressure toward opening, binding the access digest and scope.
    */
   export interface Params {
-    readonly accessMode: ActionParam.PrimitiveType<'string'>;
+    readonly accessDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly accessPressure: ActionParam.PrimitiveType<'double'>;
+    readonly accessScope: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +117,13 @@ export namespace openParticipationAccess {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly grantedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly openedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace openParticipationAccess {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Map enclosure pressure toward opening by granting or extending participation access.
+     * Grants participation access by resolving enclosure pressure toward opening, binding the access digest and scope.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: openParticipationAccess.Params,
@@ -124,28 +148,31 @@ export namespace openParticipationAccess {
 }
 
 /**
- * Map enclosure pressure toward opening by granting or extending participation access.
+ * Grants participation access by resolving enclosure pressure toward opening, binding the access digest and scope.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} accessMode
- * @param {ActionParam.PrimitiveType<"double">} accessPressure
+ * @param {ActionParam.PrimitiveType<"string">} accessDigest
+ * @param {ActionParam.PrimitiveType<"string">} accessScope
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} openedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [grantedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface openParticipationAccess extends ActionDefinition<openParticipationAccess.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'openParticipationAccess';
-    description: 'Map enclosure pressure toward opening by granting or extending participation access.';
+    description: 'Grants participation access by resolving enclosure pressure toward opening, binding the access digest and scope.';
     displayName: 'Open Participation Access';
     modifiedEntities: {
       ParticipationAccess: {

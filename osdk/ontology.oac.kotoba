@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-asobi")
   (:iri-base "https://itonami.cloud/ns/asobi-play-access#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :asobi-play-access/AsobiExpression
     (:extends [:kotoba/Resource])
-    (:implements [:asobi-play-access/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :asobi-play-access/entityId)
-    (:required [:asobi-play-access/entityId :asobi-play-access/expressionTitle :asobi-play-access/expressionKind :asobi-play-access/proposedAt :asobi-play-access/isBounded])
-    (:invariant "Every AsobiExpression must be bounded by manifest.edn gates and must not rank engagement, attention, popularity, or the worth of a cultural")
-    (:meaning "governed-cultural-expression"))
-
-  (class :asobi-play-access/ParticipationAccess
-    (:extends [:kotoba/Resource])
-    (:implements [:asobi-play-access/DomainGovernedArtifact])
-    (:primary-key :asobi-play-access/entityId)
-    (:required [:asobi-play-access/entityId :asobi-play-access/accessMode :asobi-play-access/accessPressure :asobi-play-access/openedAt :asobi-play-access/isActive])
-    (:invariant "ParticipationAccess is always mapped toward opening; no access record may encode a ranking of engagement or attention.")
-    (:meaning "opening-mapping"))
-
-  (class :asobi-play-access/EnclosurePressure
-    (:extends [:kotoba/Resource])
-    (:implements [:asobi-play-access/DomainGovernedArtifact])
-    (:primary-key :asobi-play-access/entityId)
-    (:required [:asobi-play-access/entityId :asobi-play-access/pressureSource :asobi-play-access/pressureMagnitude :asobi-play-access/detectedAt :asobi-play-access/isResolved])
-    (:invariant "EnclosurePressure is a measurable signal that drives opening; it must never be interpreted as a judgment of cultural worth.")
-    (:meaning "pressure-signal"))
+    (:required [:asobi-play-access/entityId :asobi-play-access/expressionKind :asobi-play-access/expressionDigest :asobi-play-access/openingPriority :asobi-play-access/isBounded])
+    (:invariant "Every AsobiExpression must carry a valid expressionDigest and be marked isBounded=true before admission.")
+    (:meaning "Cultural-expression artifact classification"))
 
   (class :asobi-play-access/BoundedObservation
     (:extends [:kotoba/Resource])
-    (:implements [:asobi-play-access/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :asobi-play-access/entityId)
-    (:required [:asobi-play-access/entityId :asobi-play-access/observationContent :asobi-play-access/gateCompliance :asobi-play-access/emittedAt :asobi-play-access/observationIndex])
-    (:invariant "Every BoundedObservation must comply with the gates in manifest.edn and must remain within the actor-asobi organ boundary.")
-    (:meaning "gated-observation"))
+    (:required [:asobi-play-access/entityId :asobi-play-access/observationDigest :asobi-play-access/sourceActorId :asobi-play-access/isEgressPermitted :asobi-play-access/emittedAt])
+    (:invariant "A BoundedObservation may only be emitted when sourceActorId matches a registered sibling actor and isEgressPermitted reflects current Green-")
+    (:meaning "Observation emission gate"))
 
-  (class :asobi-play-access/TamakiAuthority
+  (class :asobi-play-access/EnclosurePressure
     (:extends [:kotoba/Resource])
-    (:implements [:asobi-play-access/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :asobi-play-access/entityId)
-    (:required [:asobi-play-access/entityId :asobi-play-access/authorityScope :asobi-play-access/delegatedTo :asobi-play-access/grantedAt :asobi-play-access/isRevoked])
-    (:invariant "Tamaki retains organism-level authority over the asobi organ; sibling actors retain ownership of their source records and cannot override Ta")
-    (:meaning "organism-level-authority"))
+    (:required [:asobi-play-access/entityId :asobi-play-access/pressureMagnitude :asobi-play-access/pressureSource :asobi-play-access/isResolved :asobi-play-access/detectedAt])
+    (:invariant "An EnclosurePressure must be resolved (isResolved=true) before any ParticipationAccess can be granted against it.")
+    (:meaning "Pressure-to-opening resolution signal"))
+
+  (class :asobi-play-access/ParticipationAccess
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :asobi-play-access/entityId)
+    (:required [:asobi-play-access/entityId :asobi-play-access/accessScope :asobi-play-access/accessDigest :asobi-play-access/isActive :asobi-play-access/grantedAt])
+    (:invariant "A ParticipationAccess is active only when isActive=true and its linked EnclosurePressure is resolved.")
+    (:meaning "Governed access grant"))
 
   (class :asobi-play-access/SourceRecord
     (:extends [:kotoba/Resource])
-    (:implements [:asobi-play-access/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :asobi-play-access/entityId)
-    (:required [:asobi-play-access/entityId :asobi-play-access/ownerActor :asobi-play-access/recordKind :asobi-play-access/ingestedAt :asobi-play-access/isReferenced])
-    (:invariant "SourceRecord ownership belongs exclusively to the originating sibling actor; the asobi organ may reference but not mutate source records.")
-    (:meaning "sibling-owned-record"))
+    (:required [:asobi-play-access/entityId :asobi-play-access/recordDigest :asobi-play-access/ownerActorId :asobi-play-access/ingestionCount :asobi-play-access/ingestedAt])
+    (:invariant "A SourceRecord's ownerActorId must correspond to a registered sibling actor; no cross-actor ingestion is permitted.")
+    (:meaning "Sibling-actor record ownership"))
 
-  (relation :asobi-play-access/expressionHasAccess
+  (class :asobi-play-access/TamakiAuthority
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :asobi-play-access/entityId)
+    (:required [:asobi-play-access/entityId :asobi-play-access/authorityScope :asobi-play-access/authorityDigest :asobi-play-access/isRevoked :asobi-play-access/revokedAt])
+    (:invariant "TamakiAuthority is revoked (isRevoked=true) only by Tamaki; no sibling actor may revoke organism-level authority.")
+    (:meaning "Organism-level authority boundary"))
+
+  (relation :asobi-play-access/expressionObservation
     (:from :asobi-play-access/AsobiExpression)
-    (:to :asobi-play-access/ParticipationAccess)
-    (:foreign-key :asobi-play-access/entityId))
-
-  (relation :asobi-play-access/accessDrivenByPressure
-    (:from :asobi-play-access/ParticipationAccess)
-    (:to :asobi-play-access/EnclosurePressure)
-    (:foreign-key :asobi-play-access/entityId))
-
-  (relation :asobi-play-access/observationReferencesRecord
-    (:from :asobi-play-access/BoundedObservation)
-    (:to :asobi-play-access/SourceRecord)
-    (:foreign-key :asobi-play-access/entityId))
-
-  (relation :asobi-play-access/authorityGovernsObservation
-    (:from :asobi-play-access/TamakiAuthority)
     (:to :asobi-play-access/BoundedObservation)
     (:foreign-key :asobi-play-access/entityId))
 
-  (relation :asobi-play-access/pressureMappedToAccess
+  (relation :asobi-play-access/pressureAccessResolution
     (:from :asobi-play-access/EnclosurePressure)
     (:to :asobi-play-access/ParticipationAccess)
     (:foreign-key :asobi-play-access/entityId))
+
+  (relation :asobi-play-access/sourceRecordObservation
+    (:from :asobi-play-access/SourceRecord)
+    (:to :asobi-play-access/BoundedObservation)
+    (:foreign-key :asobi-play-access/entityId))
+
+  (relation :asobi-play-access/authorityExpression
+    (:from :asobi-play-access/TamakiAuthority)
+    (:to :asobi-play-access/AsobiExpression)
+    (:foreign-key :asobi-play-access/entityId))
+
+  (relation :asobi-play-access/authorityPressure
+    (:from :asobi-play-access/TamakiAuthority)
+    (:to :asobi-play-access/EnclosurePressure)
+    (:foreign-key :asobi-play-access/entityId))
+
+  (cross-relation :asobi-play-access/asobiPlayAccessToRepositoryAnchor
+    (:from :asobi-play-access/AsobiExpression)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :asobi-play-access/repositoryAnchorId))
+
+  (cross-relation :asobi-play-access/asobiPlayAccessToCanonicalParent
+    (:from :asobi-play-access/AsobiExpression)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :asobi-play-access/canonicalTargetId))
 
   (action :asobi-play-access/emit-bounded-observation
     (:target :asobi-play-access/BoundedObservation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Propose a new bounded observation under manifest.edn gates and emit it to the KSE topic etzhayyim/actor/asobi."))
-
-  (action :asobi-play-access/open-participation-access
-    (:target :asobi-play-access/ParticipationAccess)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Map enclosure pressure toward opening by granting or extending participation access."))
-
-  (action :asobi-play-access/resolve-enclosure-pressure
-    (:target :asobi-play-access/EnclosurePressure)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Mark an enclosure pressure signal as resolved after mapping it toward opening."))
-
-  (action :asobi-play-access/revoke-tamaki-authority
-    (:target :asobi-play-access/TamakiAuthority)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Revoke organism-level authority previously granted to a sibling actor."))
+    (:meaning "Emits a new bounded observation from the asobi actor under manifest.edn gates, binding the observation digest and egress posture."))
 
   (action :asobi-play-access/ingest-source-record
     (:target :asobi-play-access/SourceRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Ingest a new source record from a sibling actor into the asobi organ graph."))
+    (:meaning "Ingests a source record owned by a sibling actor into the asobi organ, computing the record digest and incrementing the ingestion count."))
+
+  (action :asobi-play-access/open-participation-access
+    (:target :asobi-play-access/ParticipationAccess)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Grants participation access by resolving enclosure pressure toward opening, binding the access digest and scope."))
+
+  (action :asobi-play-access/resolve-enclosure-pressure
+    (:target :asobi-play-access/EnclosurePressure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an enclosure pressure record as resolved toward opening, recording the resolution timestamp."))
+
+  (action :asobi-play-access/revoke-tamaki-authority
+    (:target :asobi-play-access/TamakiAuthority)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes organism-level Tamaki authority for a given scope, recording the revocation timestamp."))
 
 )
